@@ -5,20 +5,26 @@
 const CONFIG = {
   preview: true,                 // 검토용 표시 띠. 공개할 때 false
   date: '2027-01-23',            // 공연일 (주간보고 대전 11/17·11/24 기준)
-  time: '',                      // 확정되면 '16:00' 형식으로. 비어 있으면 '추후 안내'
+  time: '16:00',                 // 오후 4시 (2026-12-11 확정)
   fee: '',                       // 예: '1인 20,000원 (사전예매)' 또는 '무료' — 비어 있으면 '확정 후 안내'
-  host: 'CTS기독교TV',
-  organizer: 'CTS대전방송 · 생명샘동천교회',
-  contactLabel: 'CTS대전방송 042-482-0691',
-  contactTel: '042-482-0691',
+  // 주최·주관·후원 (2026-12-11 확정). 화면 하단 표기
+  credits: [
+    ['주최', 'CTS기독교TV, 생명샘동천교회'],
+    ['주관', 'CTS대전방송, 생명샘동천교회, CTS아산시운영이사회'],
+    ['후원', '아산시기독교연합회, 아산시기독교연합봉사회'],
+    ['공동제작', 'CTS문화재단, 노아(SIS기획)']
+  ],
+  // 문의 (첫 번호 앞에만 이름 표시)
+  contactName: 'CTS대전방송',
+  contactTels: ['042-482-0691', '010-6657-6194'],
   // 사전예매
   api: 'https://script.google.com/macros/s/AKfycbzEKyMa9A86CmKyvNqYuabOpBjTheEIcILL9rGjnHxolwKMOeJrUQRKBHagnLGaJDwCSA/exec',
   price: 20000,                  // 1매
   groupMin: 10,                  // 이 매수부터 단체 할인
   groupRate: 0.9,                // 10% 할인 → 18,000원
-  bank: { name: '우리은행', no: '1005-100-350576', holder: '(주)기독교텔레비전' }, // ※ 대전지사 확인 필요
+  bank: { name: '신한은행', no: '140-006-890150', holder: '(주)기독교텔레비전' }, // 2026-12-11 확정
   retention: '공연 종료 후 지체 없이 파기',
-  inviteText: '1월 23일(토) 아산 생명샘동천교회에서 워십 뮤지컬 〈마크〉 같이 보러 가요. 우리가 아는 찬양으로 만든 90분짜리 뮤지컬이에요.',
+  inviteText: '1월 23일(토) 오후 4시, 아산 생명샘동천교회에서 워십 뮤지컬 〈마크〉 같이 보러 가요. 우리가 아는 찬양으로 만든 90분짜리 뮤지컬이에요.',
   venue: '생명샘동천교회',
   address: '충남 아산시 배방읍 순천향로 1060',
   url: 'https://mark-asan.churchhistory.kr/'
@@ -47,14 +53,12 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     $$('[data-time-text]').forEach(el => (el.textContent = txt));
   }
   if (CONFIG.fee) $$('[data-fee-text]').forEach(el => (el.textContent = CONFIG.fee));
-  $$('[data-host-text]').forEach(el => (el.textContent = CONFIG.host));
-  $$('[data-org-text]').forEach(el => (el.textContent = CONFIG.organizer));
-  $$('[data-contact-link]').forEach(el => {
-    el.href = 'tel:' + CONFIG.contactTel;
-    if (!el.classList.contains('btn')) {
-      const m = CONFIG.contactLabel.match(/^(.*?)\s*([\d-]+)$/);
-      el.innerHTML = m ? `${m[1]} <span class="nw">${m[2]}</span>` : CONFIG.contactLabel;
-    }
+  $$('[data-org-line]').forEach(el => {
+    el.innerHTML = CONFIG.credits.map(([k, v]) => `<span class="ftr__row"><span class="ftr__role">${k}</span><span>${v}</span></span>`).join('');
+  });
+  $$('[data-contact-line]').forEach(el => {
+    const tels = CONFIG.contactTels.map(t => `<a href="tel:${t}"><span class="nw">${t}</span></a>`).join(' · ');
+    el.innerHTML = `문의 ${CONFIG.contactName} ${tels}`;
   });
   $$('[data-bank-name]').forEach(el => (el.textContent = CONFIG.bank.name));
   $$('[data-bank-no]').forEach(el => (el.textContent = CONFIG.bank.no));
