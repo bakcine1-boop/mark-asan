@@ -921,3 +921,12 @@ h1, h2, h3, h4 { font-weight: inherit; }
 .stats--2 { grid-template-columns: 1fr 1.3fr; }
 .stats--2 dt { font-size: 14px; max-width: 13em; }
 @media (min-width: 900px) { .stats--2 { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- 2026-12-11 공연 시간 · 주최/주관/후원 · 문의 ---------- */
+.hero__time { font-family: var(--serif); font-size: 0.5em; color: var(--text-2); letter-spacing: -0.02em; white-space: nowrap; }
+.reserve__time { font-family: var(--serif); font-size: clamp(20px, 5vw, 24px); color: var(--text); letter-spacing: -0.03em; }
+.ftr__org { word-break: keep-all; }
+.ftr__org { display: grid; gap: 4px; }
+.ftr__row { display: grid; grid-template-columns: 4.6em 1fr; column-gap: 8px; align-items: baseline; }
+.ftr__role { color: var(--text-3); font-size: 13px; }
+.reserve__ask, .ftr__contact { word-break: keep-all; }
